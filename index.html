@@ -100,7 +100,6 @@
   .active-filters:empty { display: none; }
   .chip.fchip { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 0 8px; border: 0; cursor: pointer; }
   .chip.fchip:hover { filter: brightness(1.15); }
-  .count { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 
   /* tag chip */
   .chip {
@@ -227,7 +226,6 @@
     <div class="pop" id="pop" hidden></div>
   </div>
   <div class="active-filters" id="active"></div>
-  <p class="count" id="count" aria-live="polite"></p>
 
   <main id="main"></main>
   <noscript><p>This directory needs JavaScript to show the app list.</p></noscript>
@@ -433,7 +431,6 @@ const FALLBACK_COLORS = ["#603b2c", "#492f64", "#6e3630", "#454b4e", "#854c1d", 
     const sb = $("sortBtn");
     sb.classList.toggle("on", state.sort !== "none");
     sb.title = sb.ariaLabel = SORT_LABEL[state.sort];
-    $("count").textContent = list.length + (list.length === 1 ? " app" : " apps");
 
     if (!list.length) {
       main.replaceChildren(h("p", { class: "empty" }, ALL.length ? "No apps match. Try clearing the search or filters." : "No apps yet."));
