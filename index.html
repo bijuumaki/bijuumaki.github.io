@@ -98,8 +98,8 @@
 
   .active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; min-height: 0; }
   .active-filters:empty { display: none; }
-  .fchip { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 0 8px; border: 0; cursor: pointer; }
-  .fchip:hover { filter: brightness(1.15); }
+  .chip.fchip { display: inline-flex; align-items: center; gap: 4px; padding: 0 4px 0 8px; border: 0; cursor: pointer; }
+  .chip.fchip:hover { filter: brightness(1.15); }
   .count { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
 
   /* tag chip */
@@ -144,6 +144,7 @@
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
   .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .meta .chip { flex: none; }
   .host { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
 
   /* grouped list + table */
@@ -268,15 +269,13 @@ const APPS = [
     description: "The salient rules of Chicago style, chapter by chapter, with disagreements between sources flagged.",
     url: "https://bijuumaki.github.io/cmos-guide/",
     tag: "Reference"
-  }
-  /* Ready for later: paste the LyndLex demo address, remove the comment markers, and add a comma after the object above.
-  ,{
+  },
+  {
     name: "LyndLex",
     description: "Upload a law syllabus and read every case in one place.",
-    url: "PASTE_DEMO_URL_HERE",
+    url: "https://lyndlex.vercel.app/sample-nav",
     tag: "Tool"
   }
-  */
 ];
 
 /* Tag colors (muted dark palette). Tags not listed here get a color automatically. */
@@ -427,7 +426,7 @@ const FALLBACK_COLORS = ["#603b2c", "#492f64", "#6e3630", "#454b4e", "#854c1d", 
           state.tags.has(tag) ? state.tags.delete(tag) : state.tags.add(tag);
           render();
         } }, chip(tag), h("span", { class: "n" }, String(counts[tag])), h("span", { class: "tick", "aria-hidden": "true" }, state.tags.has(tag) ? "✓" : ""))),
-      state.tags.size ? h("button", { class: "popclear", type: "button", onclick: () => { state.tags.clear(); render(); } }, "Clear filters") : null
+      ...(state.tags.size ? [h("button", { class: "popclear", type: "button", onclick: () => { state.tags.clear(); render(); } }, "Clear filters")] : [])
     );
   }
   function renderActive() {
