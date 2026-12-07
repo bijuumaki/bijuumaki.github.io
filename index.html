@@ -113,15 +113,16 @@
   .empty { margin: 48px 0; text-align: center; color: var(--muted); }
 
   /* gallery */
-  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 16px; }
+  .gallery { display: grid; gap: 22px; }
   .card {
-    display: block; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius);
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: center;
+    padding: 16px; overflow: hidden; border: 1px solid var(--line); border-radius: 16px;
     background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
     transition: background .15s, transform .15s, border-color .15s;
   }
   .card:hover { background: var(--card-hover); border-color: #3b3b3b; transform: translateY(-1px); }
   .thumb {
-    position: relative; height: 150px; overflow: hidden; background-color: var(--c);
+    position: relative; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background-color: var(--c);
     background-image:
       radial-gradient(rgba(255, 255, 255, .13) 1px, transparent 1.5px),
       radial-gradient(circle at 18% 8%, rgba(255, 255, 255, .18), transparent 55%),
@@ -136,11 +137,11 @@
   }
   .card:hover .go, .card:focus-visible .go { opacity: 1; }
   @media (hover: none) { .go { opacity: 1; } }
-  .body { padding: 12px 14px 14px; }
+  .body { padding: 0; }
   .name { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--strong); }
   .name svg { color: var(--muted); }
   .desc {
-    margin: 6px 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.45;
+    margin: 8px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45;
     display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
   }
   .meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -190,8 +191,7 @@
   /* phones */
   @media (max-width: 640px) {
     .page { padding-left: 16px; padding-right: 16px; }
-    .gallery { grid-template-columns: 1fr; }
-    .thumb { height: 130px; }
+    .card { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
     .row .rdesc, .row .host { display: none; }
     .row { margin-left: 4px; }
     .row .chip { margin-left: auto; }
@@ -246,12 +246,6 @@ const APPS = [
     description: "Plot-point checklist and story timeline that sit beside your writing. Use it as a browser extension or a web app.",
     url: "https://plotypus.vercel.app",
     tag: "Writing"
-  },
-  {
-    name: "Tappioca's Fic Archive",
-    description: "A home for tappioca's fanfics and art. Read by chapter in your own theme, font and size.",
-    url: "https://tappiocarchive.vercel.app",
-    tag: "Archive"
   },
   {
     name: "Job Hunt Board",
