@@ -246,6 +246,13 @@ const APPS = [
     tag: "Writing"
   },
   {
+    name: "Plotypus: Chrome Extension",
+    description: "Plot-point checklist and story timeline that sit beside your writing, as a Chrome extension.",
+    url: "https://chromewebstore.google.com/detail/plotypus-%E2%80%94-plot-checklist/lpaoebgkcambopnallanmikpfjjokpdo",
+    label: "Webstore page",
+    tag: "Writing"
+  },
+  {
     name: "Job Hunt Board",
     description: "A simple kanban board for tracking leads, applications and interviews.",
     url: "https://jobhunt-kanban.vercel.app",
@@ -366,7 +373,7 @@ const FALLBACK_COLORS = ["#603b2c", "#492f64", "#6e3630", "#454b4e", "#854c1d", 
         h("div", { class: "body" },
           h("div", { class: "name" }, h("span", null, a.name)),
           h("p", { class: "desc" }, a.description || ""),
-          h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, hostOf(a.url)))))
+          h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, (a.label || hostOf(a.url))))))
     ));
   }
   function groupShell(tag, n, body) {
@@ -384,7 +391,7 @@ const FALLBACK_COLORS = ["#603b2c", "#492f64", "#6e3630", "#454b4e", "#854c1d", 
           icon("file"),
           h("span", { class: "rname" }, a.name),
           h("span", { class: "rdesc" }, a.description || ""),
-          h("span", { class: "host" }, hostOf(a.url)),
+          h("span", { class: "host" }, (a.label || hostOf(a.url))),
           chip(a.tag)))))));
   }
   function table(list) {
@@ -397,7 +404,7 @@ const FALLBACK_COLORS = ["#603b2c", "#492f64", "#6e3630", "#454b4e", "#854c1d", 
             h("span", { class: "tname" }, icon("file"), h("span", null, a.name)),
             h("span", null, chip(a.tag)),
             h("span", { class: "tdesc" }, a.description || ""),
-            h("span", { class: "thost" }, icon("arrow"), h("span", null, hostOf(a.url)))))))));
+            h("span", { class: "thost" }, icon("arrow"), h("span", null, (a.label || hostOf(a.url))))))))));
   }
 
   /* ---- toolbar ---- */
