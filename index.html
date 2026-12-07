@@ -364,7 +364,7 @@ const FALLBACK_COLORS = ["#603b2c", "#492f64", "#6e3630", "#454b4e", "#854c1d", 
           h("span", { class: "initial", "aria-hidden": "true" }, a.name.trim().charAt(0).toUpperCase()),
           h("span", { class: "go", "aria-hidden": "true" }, icon("arrow"))),
         h("div", { class: "body" },
-          h("div", { class: "name" }, icon("file"), h("span", null, a.name)),
+          h("div", { class: "name" }, h("span", null, a.name)),
           h("p", { class: "desc" }, a.description || ""),
           h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, hostOf(a.url)))))
     ));
