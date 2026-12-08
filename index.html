@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#06141B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Biryani:wght@400;600;700&family=Sono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #06141B;
@@ -31,7 +31,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 16px/1.5 Sono, ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font: 16px/1.5 Biryani, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
@@ -79,7 +79,7 @@
     box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
   }
   .pop[hidden] { display: none; }
-  .pop h2 { margin: 2px 6px 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+  .pop h2 { margin: 2px 6px 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
   .opt {
     display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
     padding: 6px; border: 0; border-radius: 6px; background: none; cursor: pointer; text-align: left;
@@ -97,7 +97,7 @@
   /* tag chip */
   .chip {
     display: inline-block; max-width: 100%; padding: 0 7px; border-radius: 4px; overflow: hidden;
-    font-size: 12px; line-height: 20px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis;
+    font-size: 12px; line-height: 20px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis;
     color: rgba(255, 255, 255, .92);
   }
 
@@ -106,10 +106,10 @@
   .about { flex: 1 1 220px; min-width: 0; max-width: 320px; display: flex; flex-direction: column; gap: 32px; }
   .about section { display: flex; flex-direction: column; gap: 14px; }
   .updates { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-  .updates b { font-weight: 600; color: var(--text); }
+  .hl { font-family: Sono, ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; padding: 1px 6px; border-radius: 4px; color: #A8EBDD; background: rgba(95, 214, 198, .13); white-space: nowrap; }
   .last { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .last b { font-weight: 600; color: var(--text); }
-  .upd { margin-left: 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .upd { margin-left: 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text); white-space: nowrap; }
   .about h2 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.2; font-weight: 600; color: var(--strong); }
   .about p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
   @media (max-width: 760px) { .about { flex-basis: 100%; max-width: none; } }
@@ -471,7 +471,7 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
     lu.hidden = false;
   }
   $("updates").replaceChildren(...LOG.map((u) =>
-    h("li", null, u.date + " | ", h("b", null, u.app), ": " + u.note)));
+    h("li", null, h("span", { class: "hl" }, u.date), " ", h("span", { class: "hl" }, u.app), " " + u.note)));
 
   /* ---- events ---- */
 
