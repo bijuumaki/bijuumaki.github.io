@@ -131,6 +131,8 @@
     background: var(--card); box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
     transition: background .15s, transform .15s, border-color .15s;
   }
+  .card.tinted { background: color-mix(in srgb, var(--t) 12%, var(--card)); border-color: color-mix(in srgb, var(--t) 22%, var(--line)); }
+  .card.tinted:hover { background: color-mix(in srgb, var(--t) 18%, var(--card)); border-color: color-mix(in srgb, var(--t) 38%, var(--line)); }
   .card:hover { background: var(--card-hover); border-color: #4A5C6A; transform: translateY(-1px); }
   .thumb {
     position: relative; aspect-ratio: 3 / 2; border-radius: 10px; overflow: hidden; background-color: var(--c);
@@ -336,10 +338,15 @@ const UPDATES = [
 
 /* Tag colors (muted dark palette). Tags not listed here get a color automatically. */
 const TAG_COLORS = {
-  Writing:   "#4A5C6A",
+  Writing:   "#7B4B63",
   Archive:   "#3A5C54",
   Tool:      "#2F5D68",
   Reference: "#3B4F78"
+};
+/* Faint card tint per tag (optional). Tags not listed keep the plain card color. */
+const TAG_TINTS = {
+  Writing: "#F2A7C6",
+  Tool:    "#5FD6C6"
 };
 const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", "#35506B"];
 
@@ -425,7 +432,7 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
   /* ---- views ---- */
   function gallery(list) {
     return h("div", { class: "gallery" }, list.map((a) =>
-      h("a", Object.assign({ class: "card" }, openAttrs(a)),
+      h("a", Object.assign({ class: "card" + (TAG_TINTS[a.tag] ? " tinted" : ""), style: TAG_TINTS[a.tag] ? "--t:" + TAG_TINTS[a.tag] : null }, openAttrs(a)),
         h("div", { class: "thumb", style: "--c:" + tagColor(a.tag) },
           a.image ? h("img", { src: a.image, alt: "", loading: "lazy", style: a.imagePos ? "--pos:" + a.imagePos : null }) : h("span", { class: "initial", "aria-hidden": "true" }, a.name.trim().charAt(0).toUpperCase()),
           h("span", { class: "go", "aria-hidden": "true" }, icon("arrow"))),
