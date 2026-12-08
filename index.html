@@ -124,6 +124,10 @@
   .empty { margin: 48px 0; text-align: center; color: var(--muted); }
 
   /* gallery */
+  .sections { display: flex; flex-direction: column; gap: 40px; }
+  .gsec { display: flex; flex-direction: column; gap: 16px; }
+  .gh { margin: 0; display: flex; align-items: baseline; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.2; font-weight: 600; color: var(--strong); }
+  .gn { font-size: 13px; font-weight: 500; color: var(--muted); }
   .gallery { display: grid; gap: 22px; }
   .card {
     display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 22px; align-items: center;
@@ -265,16 +269,61 @@
 /* ------------------------------------------------------------------
    YOUR APPS
    Add a new app by copying one object.
-   Fields: name, description (one line), url (the live app), tag, image (optional thumbnail path).
+   Fields: name, description (one line), url (the live app), tag, group (gallery section), image (optional thumbnail path).
    A new tag just works: it gets its own filter, group and color.
 ------------------------------------------------------------------- */
+/* Gallery sections, in the order they appear. Each app's "group" must match one of these. */
+const GROUPS = ["Academics", "Productivity", "For Creatives"];
+
 const APPS = [
+  {
+    name: "LyndLex",
+    description: "Upload a law syllabus and read every case in one place.",
+    url: "https://lyndlex.vercel.app/sample-nav",
+    image: "thumbs/lyndlex.webp",
+    imagePos: "0% 50%",
+    tag: "Tool",
+    group: "Academics"
+  },
+  {
+    name: "Chicago Style Working Guide",
+    description: "The salient rules of the Chicago Manual of Style 18th edition (2025).",
+    url: "https://bijuumaki.github.io/cmos-guide/",
+    image: "thumbs/chicago.webp",
+    tag: "Reference",
+    group: "Academics"
+  },
+  {
+    name: "MLA Style Working Guide",
+    description: "A working guide to MLA style, built for studying and quick lookups.",
+    url: "https://bijuumaki.github.io/mla-style-guide/",
+    image: "thumbs/mla.webp",
+    tag: "Reference",
+    group: "Academics"
+  },
+  {
+    name: "CSE Style Working Guide",
+    description: "Council of Science Editors, Ninth Edition (CSE-9) style guide. A guide for writing scientific articles.",
+    url: "https://bijuumaki.github.io/cse-style-guide/",
+    image: "thumbs/cse.webp",
+    tag: "Reference",
+    group: "Academics"
+  },
+  {
+    name: "Job Hunt Board",
+    description: "A simple kanban board for job seekers. Used for tracking leads, applications and interviews.",
+    url: "https://jobhunt-kanban.vercel.app",
+    image: "thumbs/jobhunt.gif",
+    tag: "Tool",
+    group: "Productivity"
+  },
   {
     name: "Plotypus",
     description: "Plot-point checklist and story timeline that sit beside your writing. Use it as a browser extension or a web app.",
     url: "https://plotypus.vercel.app",
     image: "thumbs/plotypus.gif",
-    tag: "Writing"
+    tag: "Writing",
+    group: "For Creatives"
   },
   {
     name: "Plotypus: Chrome Extension",
@@ -282,7 +331,8 @@ const APPS = [
     url: "https://chromewebstore.google.com/detail/plotypus-%E2%80%94-plot-checklist/lpaoebgkcambopnallanmikpfjjokpdo",
     label: "Webstore page",
     image: "thumbs/plotypus-chrome.webp",
-    tag: "Writing"
+    tag: "Writing",
+    group: "For Creatives"
   },
   {
     name: "Plotypus: Firefox Add-on",
@@ -291,43 +341,8 @@ const APPS = [
     label: "Add-on page",
     image: "thumbs/plotypus-firefox.webp",
     imagePos: "0% 50%",
-    tag: "Writing"
-  },
-  {
-    name: "Job Hunt Board",
-    description: "A simple kanban board for job seekers. Used for tracking leads, applications and interviews.",
-    url: "https://jobhunt-kanban.vercel.app",
-    image: "thumbs/jobhunt.gif",
-    tag: "Tool"
-  },
-  {
-    name: "Chicago Style Working Guide",
-    description: "The salient rules of the Chicago Manual of Style 18th edition (2025).",
-    url: "https://bijuumaki.github.io/cmos-guide/",
-    image: "thumbs/chicago.webp",
-    tag: "Reference"
-  },
-  {
-    name: "MLA Style Working Guide",
-    description: "A working guide to MLA style, built for studying and quick lookups.",
-    url: "https://bijuumaki.github.io/mla-style-guide/",
-    image: "thumbs/mla.webp",
-    tag: "Reference"
-  },
-  {
-    name: "CSE Style Working Guide",
-    description: "Council of Science Editors, Ninth Edition (CSE-9) style guide. A guide for writing scientific articles.",
-    url: "https://bijuumaki.github.io/cse-style-guide/",
-    image: "thumbs/cse.webp",
-    tag: "Reference"
-  },
-  {
-    name: "LyndLex",
-    description: "Upload a law syllabus and read every case in one place.",
-    url: "https://lyndlex.vercel.app/sample-nav",
-    image: "thumbs/lyndlex.webp",
-    imagePos: "0% 50%",
-    tag: "Tool"
+    tag: "Writing",
+    group: "For Creatives"
   }
 ];
 
@@ -436,7 +451,7 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
   }
 
   /* ---- views ---- */
-  function gallery(list) {
+  function cards(list) {
     return h("div", { class: "gallery" }, list.map((a) =>
       h("a", Object.assign({ class: "card" + (TAG_TINTS[a.tag] ? " tinted" : ""), style: TAG_TINTS[a.tag] ? "--t:" + TAG_TINTS[a.tag] : null }, openAttrs(a)),
         h("div", { class: "thumb", style: "--c:" + tagColor(a.tag) },
@@ -449,6 +464,16 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
           h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, (a.label || hostOf(a.url))))))
     ));
   }
+  function gallery(list) {
+    const seen = new Map();
+    list.forEach((a) => { const g = GROUPS.includes(a.group) ? a.group : "Other"; if (!seen.has(g)) seen.set(g, []); seen.get(g).push(a); });
+    const names = [...GROUPS, "Other"].filter((g) => seen.has(g));
+    return h("div", { class: "sections" }, names.map((g) =>
+      h("section", { class: "gsec" },
+        h("h2", { class: "gh" }, g, h("span", { class: "gn" }, String(seen.get(g).length))),
+        cards(seen.get(g)))));
+  }
+
   function groupShell(tag, n, body) {
     const d = h("details", { class: "group" },
       h("summary", null, icon("tri"), chip(tag), h("span", { class: "n" }, String(n))),
