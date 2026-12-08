@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bijuu's builds</title>
-<meta name="description" content="A directory of the web apps I've built. Click any card to open the live app.">
+<meta name="description" content="Stuff bijuu has built: writing tools, a job-hunt board, and study guides for academics. Click any card to open it.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06141B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -45,24 +45,14 @@
   .head { display: flex; align-items: center; gap: 14px; }
   .badge {
     width: 44px; height: 44px; border-radius: 10px; flex: none;
-    display: grid; place-items: center; color: #fff;
+    display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 700; line-height: 1; padding-bottom: 3px;
     background: linear-gradient(135deg, #4A5C6A, #253745);
   }
   h1 { margin: 0; font-size: clamp(28px, 5vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; color: var(--strong); }
-  .sub { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .sub { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
 
   /* toolbar */
   .toolbar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
-  .views { display: flex; gap: 2px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
-  .views::-webkit-scrollbar { display: none; }
-  .tab {
-    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
-    padding: 6px 12px; border: 0; border-radius: 999px; background: none;
-    color: var(--muted); font-size: 14px; font-weight: 500; cursor: pointer;
-    transition: background .12s, color .12s;
-  }
-  .tab:hover { background: var(--hover); }
-  .tab[aria-pressed="true"] { background: var(--active); color: var(--strong); font-weight: 600; }
   .tools { display: flex; align-items: center; gap: 2px; margin-left: auto; }
   .ibtn {
     width: 32px; height: 32px; border: 0; border-radius: 6px; background: none;
@@ -75,9 +65,11 @@
   .search input {
     width: 0; padding: 0; border: 0; background: none; color: var(--strong);
     font: inherit; font-size: 14px; outline: none; opacity: 0;
-    transition: width .18s ease, opacity .12s;
+    transition: width .18s ease, opacity .12s, visibility 0s linear .18s;
   }
-  .search.open input { width: min(170px, 38vw); opacity: 1; margin-right: 6px; }
+  .search.open input { width: min(170px, 38vw); opacity: 1; margin-right: 6px; transition-delay: 0s; }
+  .search input { visibility: hidden; }
+  .search.open input { visibility: visible; }
   .search input::placeholder { color: var(--muted); }
   .search input::-webkit-search-cancel-button { display: none; }
 
@@ -105,7 +97,7 @@
   /* tag chip */
   .chip {
     display: inline-block; max-width: 100%; padding: 0 7px; border-radius: 4px; overflow: hidden;
-    font-size: 12.5px; line-height: 20px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis;
+    font-size: 12px; line-height: 20px; font-weight: 500; white-space: nowrap; text-overflow: ellipsis;
     color: rgba(255, 255, 255, .92);
   }
 
@@ -117,10 +109,11 @@
   .updates b { font-weight: 600; color: var(--text); }
   .last { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .last b { font-weight: 600; color: var(--text); }
-  .upd { margin-left: 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; line-height: 18px; font-weight: 500; color: var(--text); white-space: nowrap; }
+  .upd { margin-left: 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 500; color: var(--text); white-space: nowrap; }
   .about h2 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.2; font-weight: 600; color: var(--strong); }
   .about p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
   @media (max-width: 760px) { .about { flex-basis: 100%; max-width: none; } }
+  .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
   .empty { margin: 48px 0; text-align: center; color: var(--muted); }
 
   /* gallery */
@@ -155,10 +148,11 @@
   .card:hover .go, .card:focus-visible .go { opacity: 1; }
   @media (hover: none) { .go { opacity: 1; } }
   .body { padding: 0; }
-  .name { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--strong); }
+  .namerow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+  .name { margin: 0; font-size: 16px; line-height: 1.3; font-weight: 600; color: var(--strong); }
   .name svg { color: var(--muted); }
   .desc {
-    margin: 8px 0 14px; color: var(--muted); font-size: 13.5px; line-height: 1.45;
+    margin: 8px 0 14px; color: var(--muted); font-size: 14px; line-height: 1.5;
     display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
   }
   .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
@@ -166,55 +160,19 @@
   .host { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
 
   /* grouped list + table */
-  .group { margin-top: 18px; }
-  .group:first-child { margin-top: 6px; }
-  summary {
-    display: flex; align-items: center; gap: 8px; width: fit-content; padding: 4px 6px 4px 0;
-    list-style: none; cursor: pointer; border-radius: 6px;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary .tri { color: var(--muted); transition: transform .12s; }
-  details:not([open]) summary .tri { transform: rotate(-90deg); }
-  summary .n { color: var(--muted); font-size: 14px; }
-
-  .row {
-    display: flex; align-items: center; gap: 12px; margin: 2px 0 2px 22px; padding: 7px 8px; border-radius: 6px;
-    transition: background .1s;
-  }
-  .row:hover { background: var(--hover); }
-  .row svg { color: var(--muted); }
-  .row .rname { font-weight: 600; color: var(--strong); font-size: 14.5px; white-space: nowrap; }
-  .row .rdesc { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13.5px; }
-  .row .host { margin-left: auto; flex: none; max-width: 40%; }
-
-  .tscroll { overflow-x: auto; margin-top: 4px; }
-  .trow, .thead {
-    display: grid; grid-template-columns: minmax(230px, 1.5fr) 110px minmax(200px, 2fr) minmax(170px, 1.1fr);
-    column-gap: 14px; align-items: center; min-width: 760px; padding: 8px; border-bottom: 1px solid var(--line);
-  }
-  .trow > span:nth-child(2) { display: flex; align-items: center; }
-  .thead { color: var(--muted); font-size: 13px; padding-top: 6px; padding-bottom: 6px; border-top: 1px solid var(--line); }
-  .trow { transition: background .1s; }
-  .trow:hover { background: var(--hover); }
-  .trow .tname { display: flex; align-items: center; gap: 8px; min-width: 0; font-weight: 600; color: var(--strong); font-size: 14.5px; }
-  .trow .tname span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .trow .tname svg { color: var(--muted); }
-  .trow .tdesc { color: var(--muted); font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .trow .thost { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--muted); font-size: 13px; }
-  .trow .thost span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
   noscript p { color: var(--muted); }
 
   /* phones */
   @media (max-width: 640px) {
     .page { padding-left: 16px; padding-right: 16px; }
     .card { grid-template-columns: 1fr; gap: 14px; padding: 12px; }
-    .row .rdesc, .row .host { display: none; }
-    .row { margin-left: 4px; }
-    .row .chip { margin-left: auto; }
-    .trow, .thead { grid-template-columns: 1fr auto; min-width: 0; }
-    .trow .tdesc, .trow .thost, .thead .hd, .thead .hh { display: none; }
     .pop { right: 0; left: 0; max-width: none; }
+  }
+  @media (pointer: coarse) {
+    .ibtn { width: 44px; height: 44px; }
+    .opt { min-height: 44px; }
+    .popclear { min-height: 44px; margin-top: 2px; }
+    .chip.fchip { min-height: 32px; }
   }
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; }
@@ -226,7 +184,7 @@
 <div class="page">
   <header class="head">
     <div class="badge" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2" opacity=".6"/><rect x="2" y="9" width="5" height="5" rx="1.2" opacity=".6"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>
+      b
     </div>
     <h1>bijuu's builds</h1>
   </header>
@@ -373,22 +331,15 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
 /* ------------------------------ code below does not need editing ------------------------------ */
 (function () {
   const ICONS = {
-    gallery: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="5" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="9" width="5" height="5" rx="1"/></svg>',
-    list: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8"/><circle cx="2.6" cy="4" r=".5"/><circle cx="2.6" cy="8" r=".5"/><circle cx="2.6" cy="12" r=".5"/></svg>',
-    table: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M6.5 6.5v7"/></svg>',
     filter: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h11M4.5 8h7M6.5 12h3"/></svg>',
     sort: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13V3M2.5 5.5L5 3l2.5 2.5M11 3v10M8.5 10.5L11 13l2.5-2.5"/></svg>',
     search: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>',
-    file: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" aria-hidden="true"><path d="M4 1.8h5l3 3v9.4H4z"/><path d="M9 1.8v3h3"/></svg>',
     arrow: '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>',
-    tri: '<svg class="tri" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4z" fill="currentColor"/></svg>',
     x: '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'
   };
-  const VIEWS = { gallery: ["gallery", "Gallery"], tag: ["list", "By Tag"], table: ["table", "Table"] };
   const SORT_LABEL = { none: "Sort: original order", az: "Sort: A to Z", za: "Sort: Z to A" };
 
-  const state = { view: "gallery", tags: new Set(), q: "", sort: "none" };
-  const collapsed = new Set();
+  const state = { tags: new Set(), q: "", sort: "none" };
 
   const $ = (id) => document.getElementById(id);
   const main = $("main");
@@ -426,7 +377,7 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
     } catch (e) { return url; }
   }
   function openAttrs(a) {
-    return { href: a.url, target: "_blank", rel: "noopener noreferrer", "aria-label": a.name + " (opens the live app in a new tab)" };
+    return { href: a.url, target: "_blank", rel: "noopener noreferrer" };
   }
 
   const LOG = UPDATES.slice().sort((a, b) => b.date.localeCompare(a.date));
@@ -450,20 +401,23 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
   }
 
   /* ---- views ---- */
+  let imgCount = 0;
   function cards(list) {
     return h("div", { class: "gallery" }, list.map((a) =>
       h("a", Object.assign({ class: "card" + (TAG_TINTS[a.tag] ? " tinted" : ""), style: TAG_TINTS[a.tag] ? "--t:" + TAG_TINTS[a.tag] : null }, openAttrs(a)),
         h("div", { class: "thumb", style: "--c:" + tagColor(a.tag) },
-          a.image ? h("img", { src: a.image, alt: "", loading: "lazy", style: a.imagePos ? "--pos:" + a.imagePos : null }) : h("span", { class: "initial", "aria-hidden": "true" }, a.name.trim().charAt(0).toUpperCase()),
+          a.image ? h("img", { src: a.image, alt: "", loading: imgCount++ < 2 ? "eager" : "lazy", decoding: "async", style: a.imagePos ? "--pos:" + a.imagePos : null }) : h("span", { class: "initial", "aria-hidden": "true" }, a.name.trim().charAt(0).toUpperCase()),
           h("span", { class: "go", "aria-hidden": "true" }, icon("arrow"))),
         h("div", { class: "body" },
-          h("div", { class: "name" }, h("span", null, a.name),
+          h("div", { class: "namerow" }, h("h3", { class: "name" }, a.name),
             LATEST && LATEST.app === a.name ? h("span", { class: "upd" }, "Updated " + LATEST.date) : null),
           h("p", { class: "desc" }, a.description || ""),
-          h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, (a.label || hostOf(a.url))))))
+          h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, (a.label || hostOf(a.url)))),
+          h("span", { class: "sr" }, "Opens in a new tab")))
     ));
   }
   function gallery(list) {
+    imgCount = 0;
     const seen = new Map();
     list.forEach((a) => { const g = GROUPS.includes(a.group) ? a.group : "Other"; if (!seen.has(g)) seen.set(g, []); seen.get(g).push(a); });
     const names = [...GROUPS, "Other"].filter((g) => seen.has(g));
@@ -473,45 +427,7 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
         cards(seen.get(g)))));
   }
 
-  function groupShell(tag, n, body) {
-    const d = h("details", { class: "group" },
-      h("summary", null, icon("tri"), chip(tag), h("span", { class: "n" }, String(n))),
-      body);
-    if (!collapsed.has(tag)) d.open = true;
-    d.addEventListener("toggle", () => { d.open ? collapsed.delete(tag) : collapsed.add(tag); });
-    return d;
-  }
-  function byTag(list) {
-    return h("div", null, groups(list).map(([tag, apps]) =>
-      groupShell(tag, apps.length, h("div", null, apps.map((a) =>
-        h("a", Object.assign({ class: "row" }, openAttrs(a)),
-          icon("file"),
-          h("span", { class: "rname" }, a.name),
-          h("span", { class: "rdesc" }, a.description || ""),
-          h("span", { class: "host" }, (a.label || hostOf(a.url))),
-          chip(a.tag)))))));
-  }
-  function table(list) {
-    return h("div", null, groups(list).map(([tag, apps]) =>
-      groupShell(tag, apps.length, h("div", { class: "tscroll" },
-        h("div", { class: "thead", "aria-hidden": "true" },
-          h("span", null, "Name"), h("span", null, "Tag"), h("span", { class: "hd" }, "Description"), h("span", { class: "hh" }, "Link")),
-        apps.map((a) =>
-          h("a", Object.assign({ class: "trow" }, openAttrs(a)),
-            h("span", { class: "tname" }, icon("file"), h("span", null, a.name)),
-            h("span", null, chip(a.tag)),
-            h("span", { class: "tdesc" }, a.description || ""),
-            h("span", { class: "thost" }, icon("arrow"), h("span", null, (a.label || hostOf(a.url))))))))));
-  }
-
   /* ---- toolbar ---- */
-  function renderTabs() {
-    document.querySelectorAll(".tab").forEach((b) => {
-      const [ic, label] = VIEWS[b.dataset.view];
-      if (!b.firstChild) b.append(icon(ic), label);
-      b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
-    });
-  }
   function renderPop() {
     const pop = $("pop");
     const counts = {};
@@ -534,7 +450,6 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
 
   function render() {
     const list = visible();
-    renderTabs();
     renderPop();
     renderActive();
     $("filterBtn").classList.toggle("on", state.tags.size > 0);
@@ -546,7 +461,7 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
       main.replaceChildren(h("p", { class: "empty" }, ALL.length ? "No apps match. Try clearing the search or filters." : "No apps yet."));
       return;
     }
-    main.replaceChildren(state.view === "gallery" ? gallery(list) : state.view === "tag" ? byTag(list) : table(list));
+    main.replaceChildren(gallery(list));
   }
 
   /* ---- updates ---- */
@@ -559,7 +474,6 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
     h("li", null, u.date + " | ", h("b", null, u.app), ": " + u.note)));
 
   /* ---- events ---- */
-  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
 
   $("filterBtn").append(icon("filter"));
   $("sortBtn").append(icon("sort"));
