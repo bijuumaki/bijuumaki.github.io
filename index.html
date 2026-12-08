@@ -229,7 +229,7 @@
    A new tag just works: it gets its own filter, group and color.
 ------------------------------------------------------------------- */
 /* Gallery sections, in the order they appear. Each app's "group" must match one of these. */
-const GROUPS = ["Academics", "Productivity", "For Creatives"];
+const GROUPS = ["Academics", "Technical Writing Guides", "Productivity", "For Creatives"];
 
 const APPS = [
   {
@@ -247,7 +247,7 @@ const APPS = [
     url: "https://bijuumaki.github.io/cmos-guide/",
     image: "thumbs/chicago.webp",
     tag: "Reference",
-    group: "Academics"
+    group: "Technical Writing Guides"
   },
   {
     name: "MLA Style Working Guide",
@@ -255,7 +255,7 @@ const APPS = [
     url: "https://bijuumaki.github.io/mla-style-guide/",
     image: "thumbs/mla.webp",
     tag: "Reference",
-    group: "Academics"
+    group: "Technical Writing Guides"
   },
   {
     name: "CSE Style Working Guide",
@@ -263,7 +263,15 @@ const APPS = [
     url: "https://bijuumaki.github.io/cse-style-guide/",
     image: "thumbs/cse.webp",
     tag: "Reference",
-    group: "Academics"
+    group: "Technical Writing Guides"
+  },
+  {
+    name: "Strunk & White Working Guide",
+    description: "The salient rules of Strunk and White's The Elements of Style. A guide for study and quick lookups.",
+    url: "https://bijuumaki.github.io/strunk-white-guide/",
+    image: "thumbs/strunk.webp",
+    tag: "Reference",
+    group: "Technical Writing Guides"
   },
   {
     name: "Job Hunt Board",
@@ -309,6 +317,7 @@ const APPS = [
    app must match an APPS name exactly.
 ------------------------------------------------------------------- */
 const UPDATES = [
+  { date: "2026-12-08", app: "Strunk & White Working Guide", note: "Strunk & White Elements of Style encoded as a live webpage guide for writers." },
   { date: "2026-12-07", app: "LyndLex", note: "Demo page enabled. Uploads and student stats still need login credentials." },
   { date: "2026-12-04", app: "Plotypus", note: "(ver. 1.5.1) Gantt Chart for story events added. Colors for character name chips allowed." }
 ];
