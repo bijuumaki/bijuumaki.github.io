@@ -9,9 +9,12 @@
 <meta name="theme-color" content="#06141B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Biryani:wght@400;600;700&family=Sono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Biryani:wght@400;600;700&family=Sono:wght@400&display=swap" rel="stylesheet">
 <style>
   :root {
+    --mono: Sono, ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --hl: #A8EBDD;
+    --hl-bg: rgba(95, 214, 198, .13);
     --bg: #06141B;
     --card: #11212D;
     --card-hover: #172B3A;
@@ -106,7 +109,7 @@
   .about { flex: 1 1 220px; min-width: 0; max-width: 320px; display: flex; flex-direction: column; gap: 32px; }
   .about section { display: flex; flex-direction: column; gap: 14px; }
   .updates { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
-  .hl { font-family: Sono, ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; padding: 1px 6px; border-radius: 4px; color: #A8EBDD; background: rgba(95, 214, 198, .13); white-space: nowrap; }
+  .hl { font-family: var(--mono); font-size: 13px; padding: 1px 6px; border-radius: 4px; color: var(--hl); background: var(--hl-bg); white-space: nowrap; }
   .last { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
   .last b { font-weight: 600; color: var(--text); }
   .upd { margin-left: 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; line-height: 18px; font-weight: 600; color: var(--text); white-space: nowrap; }
@@ -157,7 +160,7 @@
   }
   .meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px; }
   .meta .chip { flex: none; }
-  .host { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-family: Sono, ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+  .host { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-family: var(--mono); font-size: 12px; }
 
   /* grouped list + table */
   noscript p { color: var(--muted); }
