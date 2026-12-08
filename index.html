@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>b2's builds</title>
+<title>bijuu's builds</title>
 <meta name="description" content="A directory of the web apps I've built. Click any card to open the live app.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#06141B">
@@ -111,7 +111,13 @@
 
   .layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; margin-top: 12px; }
   main { flex: 999 1 520px; min-width: 0; }
-  .about { flex: 1 1 220px; min-width: 0; max-width: 320px; display: flex; flex-direction: column; gap: 14px; }
+  .about { flex: 1 1 220px; min-width: 0; max-width: 320px; display: flex; flex-direction: column; gap: 32px; }
+  .about section { display: flex; flex-direction: column; gap: 14px; }
+  .updates { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  .updates b { font-weight: 600; color: var(--text); }
+  .last { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .last b { font-weight: 600; color: var(--text); }
+  .upd { margin-left: 8px; padding: 0 7px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; line-height: 18px; font-weight: 500; color: var(--text); white-space: nowrap; }
   .about h2 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.2; font-weight: 600; color: var(--strong); }
   .about p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
   @media (max-width: 760px) { .about { flex-basis: 100%; max-width: none; } }
@@ -217,9 +223,10 @@
     <div class="badge" aria-hidden="true">
       <svg width="22" height="22" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="5" height="5" rx="1.2"/><rect x="9" y="2" width="5" height="5" rx="1.2" opacity=".6"/><rect x="2" y="9" width="5" height="5" rx="1.2" opacity=".6"/><rect x="9" y="9" width="5" height="5" rx="1.2"/></svg>
     </div>
-    <h1>b2's builds</h1>
+    <h1>bijuu's builds</h1>
   </header>
-  <p class="sub">Stuff I've built. Some of the links will redirect you to an external link.</p>
+  <p class="sub">Stuff I've built. Some of the links will redirect you to an external page.</p>
+  <p class="last" id="lastUpdated" hidden></p>
 
   <div class="toolbar">
     <div class="tools">
@@ -237,10 +244,16 @@
   <div class="layout">
     <main id="main"></main>
     <aside class="about">
+      <section>
       <h2>History</h2>
       <p>"Necessity is the mother of invention," they say. For the case of these builds, though, the reasons were varying: from "I love you to the point of invention", to just me being fussy.</p>
       <p>These builds were built for creatives, students, writers, and researchers to help with their workflows. No data is redistributed to third parties nor is anything monetized (I don't have the entrepreneurial acumen).</p>
-      <p>AI disclosure: Claude Code was used to add the code layer. Otherwise, design/art direction, language, refinements, logic flows, and other intellectual and creative decisions were made by yours truly. AI is a tool to be used sparingly and not a replacement for the human soul (though if this disclosure turns you off, understandable. You can get off this page).</p>
+      <p>AI disclosure: Claude Code was used to add the code layer. Otherwise, design/art direction, language, refinements, logic flows, and other intellectual and creative decisions were by me. AI is a tool to be used sparingly and not a replacement for the human soul (though if this disclosure turns you off, understandable. You can get off this page).</p>
+      </section>
+      <section>
+        <h2>Updates</h2>
+        <ul class="updates" id="updates"></ul>
+      </section>
     </aside>
   </div>
   <noscript><p>This directory needs JavaScript to show the app list.</p></noscript>
@@ -308,6 +321,17 @@ const APPS = [
     imagePos: "0% 50%",
     tag: "Tool"
   }
+];
+
+/* ------------------------------------------------------------------
+   UPDATES
+   Newest changes. Add a line here (any order); the page sorts by date,
+   shows the latest date and app under the subtitle, and tags that app's card.
+   app must match an APPS name exactly.
+------------------------------------------------------------------- */
+const UPDATES = [
+  { date: "2026-12-07", app: "LyndLex", note: "Demo page enabled. Uploads and student stats still need login credentials." },
+  { date: "2026-12-04", app: "Plotypus", note: "(ver. 1.5.1) Gantt Chart for story events added. Colors for character name chips allowed." }
 ];
 
 /* Tag colors (muted dark palette). Tags not listed here get a color automatically. */
@@ -378,6 +402,9 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
     return { href: a.url, target: "_blank", rel: "noopener noreferrer", "aria-label": a.name + " (opens the live app in a new tab)" };
   }
 
+  const LOG = UPDATES.slice().sort((a, b) => b.date.localeCompare(a.date));
+  const LATEST = LOG[0] || null;
+
   const ALL = APPS.filter((a) => a && a.name && a.tag && /^https?:\/\//.test(a.url || ""));
 
   function visible() {
@@ -403,7 +430,8 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
           a.image ? h("img", { src: a.image, alt: "", loading: "lazy", style: a.imagePos ? "--pos:" + a.imagePos : null }) : h("span", { class: "initial", "aria-hidden": "true" }, a.name.trim().charAt(0).toUpperCase()),
           h("span", { class: "go", "aria-hidden": "true" }, icon("arrow"))),
         h("div", { class: "body" },
-          h("div", { class: "name" }, h("span", null, a.name)),
+          h("div", { class: "name" }, h("span", null, a.name),
+            LATEST && LATEST.app === a.name ? h("span", { class: "upd" }, "Updated " + LATEST.date) : null),
           h("p", { class: "desc" }, a.description || ""),
           h("div", { class: "meta" }, chip(a.tag), h("span", { class: "host" }, (a.label || hostOf(a.url))))))
     ));
@@ -483,6 +511,15 @@ const FALLBACK_COLORS = ["#42586B", "#2E5560", "#475A7E", "#3F5E5A", "#53606E", 
     }
     main.replaceChildren(state.view === "gallery" ? gallery(list) : state.view === "tag" ? byTag(list) : table(list));
   }
+
+  /* ---- updates ---- */
+  if (LATEST) {
+    const lu = $("lastUpdated");
+    lu.replaceChildren("Last updated " + LATEST.date + ": ", h("b", null, LATEST.app));
+    lu.hidden = false;
+  }
+  $("updates").replaceChildren(...LOG.map((u) =>
+    h("li", null, u.date + " | ", h("b", null, u.app), ": " + u.note)));
 
   /* ---- events ---- */
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { state.view = b.dataset.view; render(); }));
