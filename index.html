@@ -39,7 +39,7 @@
   :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   svg { flex: none; display: block; }
 
-  .page { max-width: 900px; margin: 0 auto; padding: clamp(28px, 8vw, 80px) 24px 96px; }
+  .page { max-width: 936px; margin: 0 auto; padding: clamp(28px, 8vw, 80px) 24px 96px; }
 
   /* header */
   .head { display: flex; align-items: center; gap: 14px; }
@@ -109,7 +109,12 @@
     color: rgba(255, 255, 255, .92);
   }
 
-  main { margin-top: 12px; }
+  .layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px; margin-top: 12px; }
+  main { flex: 999 1 520px; min-width: 0; }
+  .about { flex: 1 1 220px; min-width: 0; max-width: 320px; display: flex; flex-direction: column; gap: 14px; }
+  .about h2 { margin: 0; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 16px; line-height: 1.2; font-weight: 600; color: var(--strong); }
+  .about p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
+  @media (max-width: 760px) { .about { flex-basis: 100%; max-width: none; } }
   .empty { margin: 48px 0; text-align: center; color: var(--muted); }
 
   /* gallery */
@@ -214,7 +219,7 @@
     </div>
     <h1>b2's builds</h1>
   </header>
-  <p class="sub">Web apps I've built. Pick one to open it.</p>
+  <p class="sub">Stuff I've built. Some of the links will redirect you to an external link.</p>
 
   <div class="toolbar">
     <div class="tools">
@@ -229,7 +234,15 @@
   </div>
   <div class="active-filters" id="active"></div>
 
-  <main id="main"></main>
+  <div class="layout">
+    <main id="main"></main>
+    <aside class="about">
+      <h2>History</h2>
+      <p>"Necessity is the mother of invention," they say. For the case of these builds, though, the reasons were varying: from "I love you to the point of invention", to just me being fussy.</p>
+      <p>These builds were built for creatives, students, writers, and researchers to help with their workflows. No data is redistributed to third parties nor is anything monetized (I don't have the entrepreneurial acumen).</p>
+      <p>AI disclosure: Claude Code was used to add the code layer. Otherwise, design/art direction, language, refinements, logic flows, and other intellectual and creative decisions were made by yours truly. AI is a tool to be used sparingly and not a replacement for the human soul (though if this disclosure turns you off, understandable. You can get off this page).</p>
+    </aside>
+  </div>
   <noscript><p>This directory needs JavaScript to show the app list.</p></noscript>
 </div>
 
@@ -265,7 +278,7 @@ const APPS = [
   },
   {
     name: "Job Hunt Board",
-    description: "A simple kanban board for tracking leads, applications and interviews.",
+    description: "A simple kanban board for job seekers. Used for tracking leads, applications and interviews.",
     url: "https://jobhunt-kanban.vercel.app",
     tag: "Tool"
   },
