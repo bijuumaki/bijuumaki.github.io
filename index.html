@@ -48,7 +48,7 @@
   .head { display: flex; align-items: center; gap: 14px; }
   .badge {
     width: 44px; height: 44px; border-radius: 10px; flex: none;
-    display: grid; place-items: center; color: #fff; font-size: 24px; font-weight: 700; line-height: 1; padding-bottom: 3px;
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 26px; font-weight: 400; line-height: 1;
     background: linear-gradient(135deg, #4A5C6A, #253745);
   }
   h1 { margin: 0; font-size: clamp(28px, 5vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -.015em; color: var(--strong); }
@@ -186,9 +186,7 @@
 <body>
 <div class="page">
   <header class="head">
-    <div class="badge" aria-hidden="true">
-      b
-    </div>
+    <div class="badge" aria-hidden="true">🤖</div>
     <h1>bijuu's builds</h1>
   </header>
   <p class="sub">Stuff I've built. Some of the links will redirect you to an external page.</p>
